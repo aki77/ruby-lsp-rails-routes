@@ -5,6 +5,8 @@
 # be required from the LSP process (do not require_relative it from addon.rb).
 module RubyLsp
   module RailsRoutes
+    # Runs inside the rails runner process. Resolves a named route to its controller action's
+    # source location by inspecting the application's routes, and returns it to the LSP process.
     class ServerAddon < ::RubyLsp::Rails::ServerAddon
       def name
         "Rails Routes"
@@ -23,6 +25,7 @@ module RubyLsp
       # location, returned as { location: "file:line" }. Returns nil when the route does not map
       # to a resolvable controller action. Mirrors ruby-lsp-rails Server#route_location for the
       # route lookup, then continues on to the action method's source_location.
+      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
       def action_location(name)
         # Rails 8 does not populate named_routes until the routes are loaded.
         ::Rails.application.reload_routes_unless_loaded if ::Rails.application.respond_to?(:reload_routes_unless_loaded)
@@ -49,6 +52,7 @@ module RubyLsp
       rescue NameError
         nil
       end
+      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
     end
   end
 end

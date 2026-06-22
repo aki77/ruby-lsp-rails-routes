@@ -25,7 +25,7 @@ module RailsRoutesTestSupport
   # A stand-in for the ruby-lsp-rails RunnerClient. Records the delegate_request calls and returns
   # a canned result, so the LSP-side listener can be tested without a rails runner process.
   class FakeClient
-    attr_reader :requests
+    attr_reader :requests, :registered_path
 
     def initialize(result:, connected: true)
       @result = result
@@ -40,8 +40,6 @@ module RailsRoutesTestSupport
     def register_server_addon(path)
       @registered_path = path
     end
-
-    attr_reader :registered_path
 
     def delegate_request(server_addon_name:, request_name:, **params)
       @requests << { server_addon_name:, request_name:, **params }

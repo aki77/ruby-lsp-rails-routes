@@ -34,6 +34,8 @@ end
 module RubyLsp
   module RailsRoutes
     class ServerAddonTest < Minitest::Test
+      Route = Struct.new(:defaults)
+
       def setup
         @addon = ServerAddon.new
       end
@@ -43,6 +45,7 @@ module RubyLsp
           result = @addon.send(:action_location, "users_path")
 
           file, line = UsersController.instance_method(:index).source_location
+
           assert_equal({ location: "#{file}:#{line}" }, result)
         end
       end
@@ -72,8 +75,6 @@ module RubyLsp
       end
 
       private
-
-      Route = Struct.new(:defaults)
 
       # Stubs Rails.application.routes.named_routes.get(key) to return a route with the given
       # defaults for `key`, and nil otherwise.

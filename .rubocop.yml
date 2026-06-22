@@ -1,0 +1,22 @@
+plugins:
+  - rubocop-minitest
+  - rubocop-rake
+
+AllCops:
+  TargetRubyVersion: 3.4
+  NewCops: enable
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+
+# LSP listener callbacks form single-responsibility units that are clearer left whole.
+Metrics/MethodLength:
+  Max: 16
+
+# Tests favor readable, self-contained setups over splitting into helpers.
+Metrics:
+  Exclude:
+    - 'test/**/*'

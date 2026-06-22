@@ -9,7 +9,8 @@ Gem::Specification.new do |spec|
   spec.email = ["163168+aki77@users.noreply.github.com"]
 
   spec.summary = "Ruby LSP add-on for Rails route helpers"
-  spec.description = "Provides go-to-definition from *_path / *_url route helpers to the controller action the named route maps to."
+  spec.description = "Provides go-to-definition from *_path / *_url route helpers to the controller action " \
+                     "the named route maps to."
   spec.homepage = "https://github.com/aki77/ruby-lsp-rails-routes"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.4"

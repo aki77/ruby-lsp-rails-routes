@@ -16,7 +16,7 @@ module RubyLsp
     class Addon < ::RubyLsp::Addon
       SERVER_ADDON_NAME = "Rails Routes"
 
-      def activate(global_state, outgoing_queue)
+      def activate(_global_state, _outgoing_queue)
         @server_addon_registered = false
       end
 
@@ -33,7 +33,7 @@ module RubyLsp
       # Invoked on every definition request. The ruby-lsp-rails client is resolved lazily here
       # (not in #activate) because add-on activation order is not guaranteed, and because the
       # runner client boots asynchronously — it is a NullClient until ready.
-      def create_definition_listener(response_builder, uri, node_context, dispatcher)
+      def create_definition_listener(response_builder, _uri, node_context, dispatcher)
         client = rails_runner_client
         return unless client
 

@@ -30,6 +30,7 @@ module RubyLsp
         _, client = run_definition("redirect_to users_path", "users_path", result: { location: "/x.rb:1" })
 
         request = client.requests.first
+
         assert_equal("Rails Routes", request[:server_addon_name])
         assert_equal("action_location", request[:request_name])
       end
